@@ -160,3 +160,34 @@ Login `admin/admin123` dan `penguji/penguji123` pada frontend masih merupakan ak
 - Perubahan data siswa, guru, indikator, ruang, dan angkatan dikirim ke backend.
 - Browser lain akan membaca perubahan terbaru saat aplikasi dibuka atau dimuat ulang.
 - Untuk perubahan bersamaan pada record siswa yang sama, gunakan satu penguji per siswa seperti alur aplikasi saat ini.
+
+
+## Versi 9 — Akun Pembimbing, Perapian Jadwal, dan Periode Prakerin
+
+Perubahan:
+- Jadwal akun Penguji kini ditampilkan sebagai agenda per tanggal, diurutkan berdasarkan tanggal dan waktu, dengan kartu yang responsif untuk layar HP.
+- Peran Guru Pembimbing tersedia. Pembimbing hanya melihat dashboard, jadwal bimbingan, dan daftar siswa yang ditugaskan kepadanya.
+- Admin dapat membuat akun login guru dari menu Data Guru dengan mengisi username, password, dan memilih peran Guru Pembimbing dan/atau Guru Penguji.
+- Password akun guru disimpan sebagai hash SHA-256 pada data frontend, bukan teks biasa.
+- Menu Periode PKL memungkinkan admin membuat periode, mengubah data periode, dan mengaktifkan periode. Siswa yang dibuat atau diimpor akan masuk ke periode aktif.
+- Dashboard, data siswa, penugasan, jadwal, hasil penilaian, serta laporan dibatasi ke periode aktif. Data periode lama tetap tersimpan dan dapat dibuka kembali dengan mengaktifkan periode tersebut.
+- Data siswa versi lama tanpa `periodId` otomatis dimasukkan ke periode awal `PKL 2026`.
+
+### Membuat akun Guru Pembimbing
+1. Login sebagai Admin.
+2. Buka menu **Data Guru** lalu pilih **Tambah Guru** atau edit guru yang sudah ada.
+3. Isi nama dan NIP, kemudian masukkan **Username Login** dan **Password Login**.
+4. Centang **Guru Pembimbing**. Jangan centang Guru Penguji jika akun tersebut hanya digunakan untuk pembimbing.
+5. Simpan. Guru dapat login menggunakan username dan password yang dibuat.
+
+### Mengelola Periode Prakerin
+1. Buka menu **Periode PKL**.
+2. Tambahkan periode, misalnya `PKL 2027`.
+3. Pilih **Jadikan Aktif** pada periode yang akan digunakan.
+4. Siswa baru dan hasil impor berikutnya otomatis ditautkan ke periode aktif. Saat mengedit siswa, periode juga dapat dipilih.
+
+### Batasan keamanan yang wajib diperhatikan
+Autentikasi pada versi ini masih berlangsung di frontend statis. Hash password menghindari penyimpanan password guru sebagai teks biasa, tetapi **bukan pengganti autentikasi server**. Endpoint Google Apps Script versi ini masih dapat membaca dan menerima perubahan data tanpa sesi login server. Karena itu, jangan membuka Web App ke publik untuk data siswa dan nilai nyata sebelum autentikasi server-side dan pembatasan hak akses pada endpoint diterapkan. Akun demo Admin juga masih berada di kode frontend.
+
+### Pembaruan backend
+Salin isi `Code.gs` versi 9 ke Apps Script, simpan, lalu lakukan **Deploy > Manage deployments > Edit > New version > Deploy**. Spreadsheet lama tetap digunakan; pengaturan periode akan disimpan sebagai entri baru di sheet `Pengaturan`. Setelah deployment, pertahankan URL `/exec` yang sama pada `config.js`.
