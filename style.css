@@ -74,3 +74,13 @@ main{max-width:1500px;margin:auto;padding:30px clamp(18px,4vw,55px) 18px;min-hei
 /* v9: schedule clarity, period management, and mobile-safe agenda cards */
 .agenda-list{padding:14px 16px 18px;display:grid;gap:18px}.agenda-day{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}.agenda-day-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;background:var(--soft-blue);color:var(--navy);font-size:12px}.agenda-day-head span{font-size:10px;color:var(--muted)}.agenda-card{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 15px;border-top:1px solid var(--line)}.agenda-time b,.agenda-time small,.agenda-card-main strong,.agenda-card-main small{display:block}.agenda-time b{font-size:12px;color:var(--navy)}.agenda-time small,.agenda-card-main small{font-size:10px;color:var(--muted);margin-top:4px}.agenda-card-main strong{font-size:12px;color:var(--ink)}.empty-state{text-align:center;padding:36px 18px;color:var(--muted)}.empty-state b{color:var(--ink);font-size:13px}.empty-state p{font-size:11px}.period-chip{white-space:nowrap}.period-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 @media(max-width:650px){.agenda-list{padding:10px}.agenda-card{grid-template-columns:1fr;gap:8px;padding:12px}.agenda-time{display:flex;gap:8px;align-items:baseline}.agenda-card>div:last-child{justify-self:start}.agenda-day-head{align-items:flex-start;flex-direction:column;gap:4px}}
+
+/* Dashboard agenda layout fix */
+.agenda-row{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:13px;min-width:0;padding:12px 0}
+.date-box{width:52px;min-width:52px;flex:0 0 52px;height:54px;padding:4px;border-radius:10px;text-align:center;white-space:nowrap}
+.date-box b{font:800 19px/1.1 Manrope;color:var(--navy)}
+.date-box small{font-size:8px;line-height:1.3;white-space:nowrap;color:#8795a6}
+.agenda-info{min-width:0;overflow:hidden}
+.agenda-info b{font-size:12px;line-height:1.4;margin:0 0 4px;overflow-wrap:anywhere}
+.agenda-info small{display:block;font-size:10px;line-height:1.5;color:#8c98a7;overflow-wrap:anywhere}
+@media(max-width:560px){.agenda-row{grid-template-columns:48px minmax(0,1fr);gap:10px}.date-box{width:48px;min-width:48px;flex-basis:48px;height:51px}}
